@@ -1,0 +1,6 @@
+SYNTHETIC SAMPLE
+Insurance policy
+
+Plan: example health plan
+Sections: coverage period and insurer details
+Purpose: describes the sample insurance cover.

@@ -1,0 +1,5 @@
+package com.moneypilot.app.money_pilot
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

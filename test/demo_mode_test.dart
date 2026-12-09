@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:money_pilot/local_db.dart';
+import 'package:money_pilot/main.dart';
+
+void main() {
+  testWidgets('Pitch demo completes at 1920x1080 without touching user storage', (t) async {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(1920, 1080);
+    addTearDown(t.view.reset);
+    var reads = 0, writes = 0;
+    final db = LocalDb(reader: () async { reads++; return '[]'; }, writer: (_) async { writes++; });
+    await t.pumpWidget(MoneyPilot(db: db));
+    await t.tap(find.text('Open pitch Demo Mode'));
+    await t.pumpAndSettle();
+    expect(find.text('Find the support you may be missing.'), findsOneWidget);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/demo_intro.png'));
+    await t.tap(find.text('Get Started'));
+    await t.pumpAndSettle();
+    expect(find.text('A profile in seconds'), findsOneWidget);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/demo_profile.png'));
+    expect(find.text('€31,000 gross / year (illustrative)'), findsOneWidget);
+    await t.tap(find.text('Show my possible benefits'));
+    await t.pumpAndSettle();
+    expect(find.text('Zorgtoeslag'), findsOneWidget);
+    expect(find.text('Huurtoeslag'), findsOneWidget);
+    expect(find.text('Potentially eligible'), findsNWidgets(2));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/demo_matches.png'));
+    await t.tap(find.widgetWithText(FilledButton, 'Next'));
+    await t.pumpAndSettle();
+    expect(find.text('Keep every application moving'), findsOneWidget);
+    expect(find.textContaining('Upcoming task · illustrative'), findsOneWidget);
+    await t.tap(find.byType(CheckboxListTile).first);
+    await t.pumpAndSettle();
+    expect(t.widget<CheckboxListTile>(find.byType(CheckboxListTile).first).value, false);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/demo_documents.png'));
+    await t.tap(find.widgetWithText(FilledButton, 'Next'));
+    await t.pumpAndSettle();
+    expect(find.text('Prototype Test T-01'), findsOneWidget);
+    expect(find.text('Time to see benefit results: 20 seconds'), findsOneWidget);
+    expect(find.text('Estimated manual research time: approximately 10 minutes'), findsOneWidget);
+    expect(find.text('Manual research time was estimated by the participant, not independently measured.'), findsOneWidget);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/demo_evidence.png'));
+    await t.tap(find.text('Reset'));
+    await t.pumpAndSettle();
+    expect(find.text('Find the support you may be missing.'), findsOneWidget);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/demo_intro.png'));
+    expect(reads, 0);
+    expect(writes, 0);
+    expect(t.takeException(), isNull);
+  });
+}

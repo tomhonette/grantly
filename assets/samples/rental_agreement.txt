@@ -1,0 +1,6 @@
+SYNTHETIC SAMPLE
+Rental agreement
+
+Home: example rental unit
+Sections: tenancy period, rent, signatures
+Purpose: records a rental arrangement.

@@ -1,0 +1,6 @@
+SYNTHETIC SAMPLE
+Enrolment letter
+
+Programme: example degree
+Registration: example academic year
+Purpose: confirms a student’s enrolment.

@@ -1,0 +1,6 @@
+SYNTHETIC SAMPLE
+Monthly payslip
+
+Pay period: demonstration month
+Line items: gross pay, deductions, net pay
+Purpose: summarises pay from an employer.

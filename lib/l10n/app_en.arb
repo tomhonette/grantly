@@ -1,0 +1,18 @@
+{
+  "@@locale":"en",
+  "dashboard":"Dashboard",
+  "discover":"Discover",
+  "applications":"Applications",
+  "documents":"Documents",
+  "calendar":"Calendar",
+  "profile":"Profile",
+  "headline":"Dutch financial support, simplified.",
+  "welcome":"New to working or living in the Netherlands? Find benefits that might fit, understand Dutch paperwork and keep track of your applications.",
+  "openWorkspace":"Open my workspace",
+  "profileHeading":"Your support profile",
+  "profileHelp":"A few short questions help us suggest where to start. You can change any answer later.",
+  "saveProfile":"Save my profile",
+  "continueAction":"Continue",
+  "backAction":"Back",
+  "cancelAction":"Cancel"
+}
